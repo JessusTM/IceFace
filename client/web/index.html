@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IceFace · Procesador de rostros</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+
+<body>
+  <main>
+    <header>
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#285bdf" stroke-width="3"
+        stroke-linecap="round">
+        <path
+          d="M3 11V6Q3 3 6 3H11M25 3H30Q33 3 33 6V11M33 25V30Q33 33 30 33H25M11 33H6Q3 33 3 30V25M12 13V16M24 13V16M12 23Q18 28 24 23" />
+      </svg>IceFace
+    </header>
+
+    <h1>Procesador de rostros</h1>
+    <p>Elige una foto con rostros de frente. Usa JPG o PNG de hasta 10 MB y 16 megapíxeles.</p>
+    <form id="controls">
+      <input hidden type="file" id="image-file" accept="image/jpeg,image/png">
+      <button type="button" id="choose">Elegir imagen</button>
+      <select id="mode" aria-label="Operación">
+        <option value="detect" data-filename="detectar">Detectar rostros</option>
+        <option value="blur" data-filename="difuminar">Difuminar rostros</option>
+        <option value="pixelate" data-filename="pixelar">Pixelar rostros</option>
+        <option value="extract" data-filename="extraer">Extraer rostros</option>
+      </select>
+      <button type="button" id="process" disabled>Procesar →</button>
+    </form>
+    <output id="status" aria-live="polite"></output>
+
+    <section>
+      <article>
+        <h2>Original</h2>
+        <div class="panel" id="original" data-message="Tu foto aparecerá aquí"></div>
+      </article>
+      <article>
+        <h2>Resultado</h2>
+        <div class="panel" id="result" data-message="Esperando procesamiento"></div>
+      </article>
+    </section>
+    <small>Revisa el resultado antes de compartirlo. El detector puede omitir rostros.</small>
+  </main>
+</body>
+
+</html>

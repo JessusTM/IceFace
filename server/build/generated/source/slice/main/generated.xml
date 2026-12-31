@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<generated>
+  <source name="/home/jesus/Downloads/IceFace/slice/Detector.ice">
+    <file name="/home/jesus/Downloads/IceFace/server/build/generated/source/slice/main/IceFace/ImagesHelper.java"/>
+    <file name="/home/jesus/Downloads/IceFace/server/build/generated/source/slice/main/IceFace/Mode.java"/>
+    <file name="/home/jesus/Downloads/IceFace/server/build/generated/source/slice/main/IceFace/Result.java"/>
+    <file name="/home/jesus/Downloads/IceFace/server/build/generated/source/slice/main/IceFace/InvalidImage.java"/>
+    <file name="/home/jesus/Downloads/IceFace/server/build/generated/source/slice/main/IceFace/DetectorPrx.java"/>
+    <file name="/home/jesus/Downloads/IceFace/server/build/generated/source/slice/main/IceFace/_DetectorPrxI.java"/>
+    <file name="/home/jesus/Downloads/IceFace/server/build/generated/source/slice/main/IceFace/Detector.java"/>
+    <file name="/home/jesus/Downloads/IceFace/server/build/generated/source/slice/main/IceFace/AsyncDetector.java"/>
+  </source>
+</generated>
