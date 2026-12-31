@@ -63,11 +63,13 @@ public class Server {
             // Configure an orderly shutdown when Ctrl+C is pressed.
             registerShutdownHook(communicator);
 
-            System.out.println("Servidor disponible en " + endpoint);
+            System.out.printf("[INFO] Servidor iniciado en %s%n", endpoint);
 
             // Keep the server running until Ice is shut down.
             communicator.waitForShutdown();
         }
+
+        System.out.printf("[INFO] Servidor detenido.%n");
     }
 
     /**

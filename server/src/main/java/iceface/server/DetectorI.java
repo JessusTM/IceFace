@@ -4,7 +4,9 @@ import IceFace.Detector;
 import IceFace.InvalidImage;
 import IceFace.Mode;
 import IceFace.Result;
+import com.zeroc.Ice.ConnectionInfo;
 import com.zeroc.Ice.Current;
+import com.zeroc.Ice.IPConnectionInfo;
 import org.opencv.core.Mat;
 import org.opencv.core.MatOfByte;
 import org.opencv.core.MatOfRect;
@@ -40,8 +42,20 @@ public class DetectorI implements Detector {
     @Override
     public synchronized Result process(byte[] data, Mode mode, Current current)
             throws InvalidImage {
+        System.out.printf(
+            "[INFO] Solicitud recibida: IP %s, modo %s, imagen de %d bytes.%n",
+            clientAddress(current), mode, data == null ? 0 : data.length
+        );
+
         long startTime = System.nanoTime();
-        Mat image = ImageValidator.readValidatedImage(data);
+        Mat image;
+
+        try {
+            image = ImageValidator.readValidatedImage(data);
+        } catch (InvalidImage error) {
+            System.err.printf("[WARN] Solicitud rechazada: %s%n", error.message);
+            throw error;
+        }
 
         try {
             Rect[] faces = detectFaces(image); // Position and size of each detected face.
@@ -51,10 +65,36 @@ public class DetectorI implements Detector {
             int timeMs = (int) (elapsedTime / 1_000_000);
 
             Result result = new Result(images, faces.length, timeMs);
+            System.out.printf(
+                "[INFO] Procesamiento completado: %d rostros en %d ms.%n",
+                faces.length, timeMs
+            );
             return result;
         } finally {
             image.release();
         }
+    }
+
+    /**
+     * Gets the remote IP from Ice when connection information is available.
+     */
+    private String clientAddress(Current current) {
+        if (current == null || current.con == null) {
+            return "desconocida";
+        }
+
+        try {
+            for (ConnectionInfo info = current.con.getInfo(); info != null; info = info.underlying) {
+                if (info instanceof IPConnectionInfo ipInfo
+                        && ipInfo.remoteAddress != null && !ipInfo.remoteAddress.isEmpty()) {
+                    return ipInfo.remoteAddress;
+                }
+            }
+        } catch (RuntimeException error) {
+            return "desconocida";
+        }
+
+        return "desconocida";
     }
 
     /**
