@@ -19,7 +19,7 @@
   <a href="#documentación">Documentación</a>
 </p>
 
-> **Autores:** Zihao Xiao y Jesús Tapia Martin  
+> **Autores:** Jesús Tapia-Martin y Zihao Xiao
 > Universidad de La Frontera · Sistemas Distribuidos · Profesor Dr. Patricio Galeas
 
 ## Descripción general
