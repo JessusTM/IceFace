@@ -1,5 +1,0 @@
-/home/jesus/.gradle/native/slice-tools-3.8.3/bin/slice2java
--I
-/home/jesus/.gradle/native/slice-tools-3.8.3/slice
---output-dir
-/home/jesus/Downloads/IceFace/server/build/generated/source/slice/main

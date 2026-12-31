@@ -1,8 +1,15 @@
-/.env
+# Python
 /.venv/
 __pycache__/
 .pytest_cache/
-/ice-repo-*.deb
 
-# Gradle local cache
+# Environment
+/.env
+
+# ZeroC Ice
+/ice-repo-*.deb
+/IceFace/
+
+# Gradle
 .gradle/
+/server/build/
