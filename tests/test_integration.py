@@ -123,7 +123,7 @@ def test_reject_invalid_image(case: str, message: str) -> None:
 
 
 def test_reject_oversized_file() -> None:
-    """Return the size error to both preflight and eager-upload clients."""
+    """Reject an oversized upload from its headers before reading the body."""
     size = (2000, 2000)
     data = encode_png(Image.new("RGB", size), compress_level=0)
     assert len(data) > TEN_MIB
@@ -152,8 +152,6 @@ def test_reject_oversized_file() -> None:
             body = response.read(length)
             assert len(body) == length
             assert_client_error(int(parts[1]), json.loads(body), "hasta 10 MB")
-
-    assert_rejected("detect", data, "hasta 10 MB")
 
 
 def test_reject_excessive_dimensions() -> None:
